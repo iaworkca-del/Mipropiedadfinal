@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Propiedad - Genera contenido profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8c 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8c 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            border-bottom: 1px solid #e0e0e0;
+            background: #f8f8f8;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            color: #666;
+        }
+        
+        .nav-tab:hover {
+            background: white;
+            color: #1a3a5c;
+        }
+        
+        .nav-tab.active {
+            border-bottom-color: #1a3a5c;
+            background: white;
+            color: #1a3a5c;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .form-content {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95em;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #1a3a5c;
+            box-shadow: 0 0 0 3px rgba(26, 58, 92, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+        
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-input-label {
+            display: block;
+            padding: 30px;
+            border: 2px dashed #1a3a5c;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            background: #f5f8fc;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #1a3a5c;
+        }
+        
+        .file-input-label:hover {
+            border-color: #2d5a8c;
+            background: #eef2f8;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .file-preview {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .file-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .file-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .file-item .remove {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: rgba(255,0,0,0.8);
+            color: white;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .tone-length-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        input[type="radio"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .radio-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            font-size: 1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8c 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(26, 58, 92, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .loading.active {
+            display: flex;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1a3a5c;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .config-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 24px;
+            background: #f0f0f0;
+            color: #1a3a5c;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .config-link:hover {
+            background: #e0e0e0;
+        }
+        
+        .field-hint {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 4px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .tone-length-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .form-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ branding.nombre_agencia }}</h1>
+            <p class="subtitle">Genera contenido profesional para tus propiedades en segundos</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="switchTab(event, 'basicos')">Datos Básicos</div>
+            <div class="nav-tab" onclick="switchTab(event, 'detalles')">Detalles</div>
+            <div class="nav-tab" onclick="switchTab(event, 'fotos')">Fotos</div>
+            <div class="nav-tab" onclick="switchTab(event, 'contenido')">Contenido</div>
+        </div>
+        
+        <form id="propiedadForm" method="POST" action="/generar" enctype="multipart/form-data">
+            <!-- SECTION 1: Datos Básicos -->
+            <div class="section active" id="basicos">
+                <div class="form-content">
+                    <div class="section-title">Información de la Propiedad</div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tipo de Propiedad *</label>
+                            <select name="tipo_propiedad" required>
+                                <option value="">-- Selecciona --</option>
+                                <option value="Casa">Casa</option>
+                                <option value="Departamento">Departamento / Apartamento</option>
+                                <option value="Terreno">Terreno / Lote</option>
+                                <option value="Penthouse">Penthouse / Lujo</option>
+                                <option value="Local">Local Comercial</option>
+                                <option value="Oficina">Oficina</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Operación *</label>
+                            <select name="operacion" required>
+                                <option value="">-- Selecciona --</option>
+                                <option value="Venta">Venta</option>
+                                <option value="Alquiler">Alquiler / Renta</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group form-row full">
+                        <div>
+                            <label>Dirección / Ubicación *</label>
+                            <input type="text" name="direccion" placeholder="Ej: Calle Principal 123, Apto 5A" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Municipio / Ciudad *</label>
+                            <input type="text" name="municipio" placeholder="Ej: Ciudad Guayana, Maracaibo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Estado / Provincia *</label>
+                            <select name="estado" required>
+                                <option value="">-- Selecciona Estado --</option>
+                                <option value="Amazonas">Amazonas</option>
+                                <option value="Anzoátegui">Anzoátegui</option>
+                                <option value="Apure">Apure</option>
+                                <option value="Aragua">Aragua</option>
+                                <option value="Barinas">Barinas</option>
+                                <option value="Bolívar">Bolívar</option>
+                                <option value="Carabobo">Carabobo</option>
+                                <option value="Cojedes">Cojedes</option>
+                                <option value="Delta Amacuro">Delta Amacuro</option>
+                                <option value="Distrito Capital">Distrito Capital</option>
+                                <option value="Falcón">Falcón</option>
+                                <option value="Guárico">Guárico</option>
+                                <option value="Lara">Lara</option>
+                                <option value="Mérida">Mérida</option>
+                                <option value="Miranda">Miranda</option>
+                                <option value="Monagas">Monagas</option>
+                                <option value="Nueva Esparta">Nueva Esparta</option>
+                                <option value="Portuguesa">Portuguesa</option>
+                                <option value="Sucre">Sucre</option>
+                                <option value="Táchira">Táchira</option>
+                                <option value="Trujillo">Trujillo</option>
+                                <option value="Vargas">Vargas</option>
+                                <option value="Yaracuy">Yaracuy</option>
+                                <option value="Zulia">Zulia</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>País</label>
+                            <input type="text" name="pais" value="Venezuela" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Precio (USD) *</label>
+                            <input type="number" name="precio" placeholder="Ej: 250000" step="100" required>
+                            <div class="field-hint">Ingresa el precio en dólares</div>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="switchTab(null, 'detalles')">Siguiente →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTION 2: Detalles -->
+            <div class="section" id="detalles">
+                <div class="form-content">
+                    <div class="section-title">Características de la Propiedad</div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Habitaciones / Recámaras</label>
+                            <input type="number" name="habitaciones" min="0" placeholder="Ej: 3">
+                        </div>
+                        <div class="form-group">
+                            <label>Baños</label>
+                            <input type="number" name="banos" min="0" step="0.5" placeholder="Ej: 2">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Metros Construidos (m²)</label>
+                            <input type="number" name="metros_construidos" min="0" step="0.1" placeholder="Ej: 180">
+                        </div>
+                        <div class="form-group">
+                            <label>Metros de Terreno (m²)</label>
+                            <input type="number" name="metros_terreno" min="0" step="0.1" placeholder="Ej: 250">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group form-row full">
+                        <div>
+                            <label>Estacionamientos</label>
+                            <input type="number" name="estacionamientos" min="0" placeholder="Ej: 2">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group form-row full">
+                        <div>
+                            <label>Espacios y Amenidades</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="espacios" value="Alberca / Piscina" id="c1">
+                                    <label for="c1">Alberca / Piscina</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="espacios" value="Jardín / Patio" id="c2">
+                                    <label for="c2">Jardín / Patio</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="espacios" value="Seguridad 24h" id="c3">
+                                    <label for="c3">Seguridad 24h</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="espacios" value="Gimnasio" id="c4">
+                                    <label for="c4">Gimnasio</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="espacios" value="Biblioteca" id="c5">
+                                    <label for="c5">Biblioteca</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="espacios" value="Sala de juegos" id="c6">
+                                    <label for="c6">Sala de juegos</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="espacios" value="Zona de barbecue" id="c7">
+                                    <label for="c7">Zona de barbecue</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="espacios" value="Terraza / Balcón" id="c8">
+                                    <label for="c8">Terraza / Balcón</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group form-row full">
+                        <div>
+                            <label>Notas o Descripción Especial (opcional)</label>
+                            <textarea name="descripcion_agente" placeholder="Destaca lo más importante de la propiedad: renovaciones recientes, mejoras, ubicación privilegiada, etc."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="switchTab(null, 'basicos')">← Anterior</button>
+                        <button type="button" class="btn btn-secondary" onclick="switchTab(null, 'fotos')">Siguiente →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTION 3: Fotos -->
+            <div class="section" id="fotos">
+                <div class="form-content">
+                    <div class="section-title">Fotos de la Propiedad</div>
+                    
+                    <div class="form-group form-row full">
+                        <div>
+                            <label>Foto de Portada (Principal) *</label>
+                            <div class="file-upload">
+                                <label class="file-input-label" for="foto_portada">
+                                    📸 Arrastra una foto aquí o haz clic para seleccionar<br>
+                                    <span style="font-size: 0.85em; opacity: 0.8;">Recomendado: 1080x1080px o más</span>
+                                </label>
+                                <input type="file" name="foto_portada" id="foto_portada" accept="image/*" required onchange="handlePortadaChange(event)">
+                            </div>
+                            <div class="file-preview" id="portadaPreview"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group form-row full">
+                        <div>
+                            <label>Fotos Adicionales (Galería)</label>
+                            <div class="file-upload">
+                                <label class="file-input-label" for="fotos_extra">
+                                    🖼️ Arrastra varias fotos aquí o haz clic<br>
+                                    <span style="font-size: 0.85em; opacity: 0.8;">Puedes seleccionar múltiples fotos (máx 8)</span>
+                                </label>
+                                <input type="file" name="fotos_extra" id="fotos_extra" accept="image/*" multiple onchange="handleExtrasChange(event)">
+                            </div>
+                            <div class="file-preview" id="extrasPreview"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="switchTab(null, 'detalles')">← Anterior</button>
+                        <button type="button" class="btn btn-secondary" onclick="switchTab(null, 'contenido')">Siguiente →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTION 4: Contenido -->
+            <div class="section" id="contenido">
+                <div class="form-content">
+                    <div class="section-title">Opciones de Contenido</div>
+                    
+                    <div class="tone-length-grid">
+                        <div class="form-group">
+                            <label>Tono del Contenido</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="tono" value="Cercano" id="tono1" checked>
+                                    <label for="tono1">Cercano (cálido, conversacional)</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="tono" value="Formal" id="tono2">
+                                    <label for="tono2">Formal (profesional, corporativo)</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="tono" value="Lujo" id="tono3">
+                                    <label for="tono3">Lujo (sofisticado, aspiracional)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Extensión del Contenido</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="longitud" value="Corta" id="long1">
+                                    <label for="long1">Corta (~100 palabras)</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="longitud" value="Media" id="long2" checked>
+                                    <label for="long2">Media (~200 palabras)</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="longitud" value="Larga" id="long3">
+                                    <label for="long3">Larga (~300 palabras)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-title" style="margin-top: 40px;">Datos de Contacto</div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre del Agente *</label>
+                            <input type="text" name="nombre_agente" placeholder="Tu nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono *</label>
+                            <input type="tel" name="telefono_agente" placeholder="+58 414 123 4567" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group form-row full">
+                        <div>
+                            <label>Email (opcional)</label>
+                            <input type="email" name="email_agente" placeholder="tu@email.com">
+                        </div>
+                    </div>
+                    
+                    <p style="color: #666; font-size: 0.9em; margin: 20px 0;">
+                        💡 Tip: Personaliza los colores y datos de tu agencia desde 
+                        <a href="/configuracion" style="color: #1a3a5c; text-decoration: none; font-weight: 600;">⚙️ Configuración</a>
+                    </p>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="switchTab(null, 'fotos')">← Anterior</button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            🚀 Generar Contenido
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <div class="loading" id="loadingSpinner">
+        <div style="text-align: center;">
+            <div class="spinner"></div>
+            <p style="color: white; margin-top: 20px; font-size: 1.1em;">Generando tu contenido...</p>
+        </div>
+    </div>
+    
+    <script>
+        function switchTab(e, tabName) {
+            if (e) e.preventDefault();
+            
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            
+            // Mostrar la seleccionada
+            document.getElementById(tabName).classList.add('active');
+            event.target?.closest('.nav-tab')?.classList.add('active') || 
+            document.querySelector(`[onclick*="${tabName}"]`)?.classList.add('active');
+            
+            // Scroll al top
+            document.querySelector('.form-content').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function handlePortadaChange(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    const preview = document.getElementById('portadaPreview');
+                    preview.innerHTML = `
+                        <div class="file-item">
+                            <img src="${evt.target.result}" alt="Portada">
+                            <div class="remove" onclick="document.getElementById('foto_portada').value=''; this.parentElement.remove();">✕</div>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function handleExtrasChange(e) {
+            const files = e.target.files;
+            const preview = document.getElementById('extrasPreview');
+            preview.innerHTML = '';
+            
+            Array.from(files).slice(0, 8).forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    const item = document.createElement('div');
+                    item.className = 'file-item';
+                    item.innerHTML = `
+                        <img src="${evt.target.result}" alt="Foto ${idx + 1}">
+                        <div class="remove" onclick="removeExtra(this)">✕</div>
+                    `;
+                    preview.appendChild(item);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        function removeExtra(element) {
+            element.closest('.file-item').remove();
+        }
+        
+        document.getElementById('propiedadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validar que haya portada
+            if (!document.getElementById('foto_portada').files.length) {
+                alert('Por favor carga una foto de portada');
+                switchTab(null, 'fotos');
+                return;
+            }
+            
+            // Mostrar loading
+            document.getElementById('loadingSpinner').classList.add('active');
+            
+            // Enviar formulario
+            this.submit();
+        });
+        
+        // Drag & drop para portada
+        const portadaInput = document.getElementById('foto_portada');
+        portadaInput.parentElement.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            portadaInput.parentElement.style.background = '#e8f0ff';
+        });
+        
+        portadaInput.parentElement.addEventListener('dragleave', () => {
+            portadaInput.parentElement.style.background = '';
+        });
+        
+        portadaInput.parentElement.addEventListener('drop', (e) => {
+            e.preventDefault();
+            portadaInput.files = e.dataTransfer.files;
+            handlePortadaChange({target: portadaInput});
+        });
+    </script>
+</body>
+</html>

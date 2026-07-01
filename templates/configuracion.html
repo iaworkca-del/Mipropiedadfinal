@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - {{ branding.nombre_agencia }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8c 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        .header .subtitle {
+            opacity: 0.9;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .btn-small:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .alert {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .alert.show {
+            display: block;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-title {
+            font-size: 0.85em;
+            font-weight: 700;
+            color: #1a3a5c;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 6px;
+            padding: 12px 12px;
+        }
+        
+        .sidebar-item:hover {
+            background: #f0f0f0;
+        }
+        
+        .sidebar-item.active {
+            background: #1a3a5c;
+            color: white;
+        }
+        
+        .sidebar-icon {
+            font-size: 1.5em;
+            margin-right: 12px;
+        }
+        
+        .main {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1a3a5c;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="color"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95em;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="color"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #1a3a5c;
+            box-shadow: 0 0 0 3px rgba(26, 58, 92, 0.1);
+        }
+        
+        input[type="color"] {
+            height: 50px;
+            cursor: pointer;
+        }
+        
+        .color-preview {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .color-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 6px;
+            border: 2px solid #ddd;
+        }
+        
+        .file-upload {
+            position: relative;
+            display: block;
+        }
+        
+        .file-input-label {
+            display: block;
+            padding: 30px;
+            border: 2px dashed #1a3a5c;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            background: #f5f8fc;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #1a3a5c;
+        }
+        
+        .file-input-label:hover {
+            border-color: #2d5a8c;
+            background: #eef2f8;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .file-preview {
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .file-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .form-hint {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 6px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            font-size: 1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8c 100%);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(26, 58, 92, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+            flex: 1;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+        
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .template-option {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .template-option:hover {
+            border-color: #1a3a5c;
+            box-shadow: 0 4px 12px rgba(26, 58, 92, 0.2);
+        }
+        
+        .template-option.selected {
+            border-color: #1a3a5c;
+            background: #f0f8ff;
+        }
+        
+        .template-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .template-name {
+            font-weight: 600;
+            color: #1a3a5c;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        input[type="radio"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .radio-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+        
+        .preview-box {
+            background: #f8f8f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .preview-text {
+            color: white;
+            padding: 40px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.2em;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+            
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>⚙️ Configuración</h1>
+                <p class="subtitle">Personaliza tu agencia</p>
+            </div>
+            <div class="header-actions">
+                <a href="/" class="btn-small">← Volver</a>
+            </div>
+        </div>
+        
+        <div id="successAlert" class="alert">
+            ✅ Cambios guardados exitosamente
+        </div>
+        
+        <form method="POST" enctype="multipart/form-data" id="configForm">
+            <div class="content">
+                <div class="sidebar">
+                    <div class="sidebar-section">
+                        <div class="sidebar-title">Secciones</div>
+                        <div class="sidebar-item active" onclick="switchSection(event, 'agencia')">
+                            <span class="sidebar-icon">🏢</span>
+                            <span>Agencia</span>
+                        </div>
+                        <div class="sidebar-item" onclick="switchSection(event, 'branding')">
+                            <span class="sidebar-icon">🎨</span>
+                            <span>Branding</span>
+                        </div>
+                        <div class="sidebar-item" onclick="switchSection(event, 'agente')">
+                            <span class="sidebar-icon">👤</span>
+                            <span>Datos Agente</span>
+                        </div>
+                        <div class="sidebar-item" onclick="switchSection(event, 'imagenes')">
+                            <span class="sidebar-icon">📸</span>
+                            <span>Logo y Fondo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="main">
+                    <!-- SECTION: Agencia -->
+                    <div class="section active" id="agencia">
+                        <div class="section-title">Datos de la Agencia</div>
+                        
+                        <div class="form-group form-row full">
+                            <div>
+                                <label>Nombre de la Agencia *</label>
+                                <input type="text" name="nombre_agencia" value="{{ branding.nombre_agencia }}" required>
+                                <div class="form-hint">Aparecerá en todos tus contenidos generados</div>
+                            </div>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button type="button" class="btn btn-secondary" onclick="switchSection(null, 'branding')">Siguiente →</button>
+                        </div>
+                    </div>
+                    
+                    <!-- SECTION: Branding -->
+                    <div class="section" id="branding">
+                        <div class="section-title">Colores y Marca</div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Color Primario</label>
+                                <input type="color" name="color_primario" value="{{ branding.color_primario }}" id="colorPrimario">
+                                <div class="color-preview">
+                                    <div class="color-box" id="previewPrimario" style="background: {{ branding.color_primario }};"></div>
+                                </div>
+                                <div class="form-hint">Color principal de la marca</div>
+                            </div>
+                            <div class="form-group">
+                                <label>Color Secundario</label>
+                                <input type="color" name="color_secundario" value="{{ branding.color_secundario }}" id="colorSecundario">
+                                <div class="color-preview">
+                                    <div class="color-box" id="previewSecundario" style="background: {{ branding.color_secundario }};"></div>
+                                </div>
+                                <div class="form-hint">Color de acentos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group form-row full">
+                            <div>
+                                <label>Opacidad del Fondo (en imágenes)</label>
+                                <input type="range" name="fondo_opacidad" value="{{ branding.fondo_opacidad }}" min="0" max="100" style="width: 100%; height: 8px; cursor: pointer;">
+                                <div class="form-hint" id="opacidadHint">{{ branding.fondo_opacidad }}% de visibilidad</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group form-row full">
+                            <div>
+                                <label>Plantilla de Diseño</label>
+                                <div class="template-grid">
+                                    <div class="template-option {% if branding.plantilla == 'clasica' %}selected{% endif %}" onclick="selectTemplate('clasica', this)">
+                                        <div class="template-icon">📋</div>
+                                        <div class="template-name">Clásica</div>
+                                        <div style="font-size: 0.8em; color: #666; margin-top: 5px;">Limpia y profesional</div>
+                                        <input type="radio" name="plantilla" value="clasica" {% if branding.plantilla == 'clasica' %}checked{% endif %} style="display: none;">
+                                    </div>
+                                    <div class="template-option {% if branding.plantilla == 'elegante' %}selected{% endif %}" onclick="selectTemplate('elegante', this)">
+                                        <div class="template-icon">✨</div>
+                                        <div class="template-name">Elegante</div>
+                                        <div style="font-size: 0.8em; color: #666; margin-top: 5px;">Sofisticada y moderna</div>
+                                        <input type="radio" name="plantilla" value="elegante" {% if branding.plantilla == 'elegante' %}checked{% endif %} style="display: none;">
+                                    </div>
+                                    <div class="template-option {% if branding.plantilla == 'moderna' %}selected{% endif %}" onclick="selectTemplate('moderna', this)">
+                                        <div class="template-icon">🚀</div>
+                                        <div class="template-name">Moderna</div>
+                                        <div style="font-size: 0.8em; color: #666; margin-top: 5px;">Dinámica y contemporánea</div>
+                                        <input type="radio" name="plantilla" value="moderna" {% if branding.plantilla == 'moderna' %}checked{% endif %} style="display: none;">
+                                    </div>
+                                    <div class="template-option {% if branding.plantilla == 'impacto' %}selected{% endif %}" onclick="selectTemplate('impacto', this)">
+                                        <div class="template-icon">⚡</div>
+                                        <div class="template-name">Impacto</div>
+                                        <div style="font-size: 0.8em; color: #666; margin-top: 5px;">Llamativa y atrevida</div>
+                                        <input type="radio" name="plantilla" value="impacto" {% if branding.plantilla == 'impacto' %}checked{% endif %} style="display: none;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="preview-box">
+                            <div class="preview-text" id="colorPreview" style="background: linear-gradient(135deg, {{ branding.color_primario }} 0%, {{ branding.color_secundario }} 100%);">
+                                Preview de tus colores
+                            </div>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button type="button" class="btn btn-secondary" onclick="switchSection(null, 'agencia')">← Anterior</button>
+                            <button type="button" class="btn btn-secondary" onclick="switchSection(null, 'agente')">Siguiente →</button>
+                        </div>
+                    </div>
+                    
+                    <!-- SECTION: Agente -->
+                    <div class="section" id="agente">
+                        <div class="section-title">Datos del Agente</div>
+                        
+                        <div class="form-group form-row full">
+                            <div>
+                                <label>Nombre del Agente</label>
+                                <input type="text" name="nombre_agente" value="{{ branding.nombre_agente }}" placeholder="Tu nombre completo">
+                                <div class="form-hint">Se mostrará como contacto en los contenidos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="tel" name="telefono_agente" value="{{ branding.telefono_agente }}" placeholder="+58 414 123 4567">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="email_agente" value="{{ branding.email_agente }}" placeholder="tu@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button type="button" class="btn btn-secondary" onclick="switchSection(null, 'branding')">← Anterior</button>
+                            <button type="button" class="btn btn-secondary" onclick="switchSection(null, 'imagenes')">Siguiente →</button>
+                        </div>
+                    </div>
+                    
+                    <!-- SECTION: Imágenes -->
+                    <div class="section" id="imagenes">
+                        <div class="section-title">Logo y Fondo</div>
+                        
+                        <div class="form-group form-row full">
+                            <div>
+                                <label>Logo de la Agencia</label>
+                                <div class="file-upload">
+                                    <label class="file-input-label" for="logo">
+                                        📸 Sube tu logo aquí<br>
+                                        <span style="font-size: 0.85em; opacity: 0.8;">PNG o JPG, máx 2MB</span>
+                                    </label>
+                                    <input type="file" name="logo" id="logo" accept="image/*">
+                                </div>
+                                {% if logo_existe %}
+                                <div class="file-preview">
+                                    <img src="/static/logo.png?v={{ cache_bust }}" alt="Logo">
+                                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Logo actual guardado</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="form-group form-row full">
+                            <div>
+                                <label>Fondo (opcional)</label>
+                                <div class="file-upload">
+                                    <label class="file-input-label" for="fondo">
+                                        🖼️ Sube una imagen de fondo<br>
+                                        <span style="font-size: 0.85em; opacity: 0.8;">PNG o JPG, máx 5MB</span>
+                                    </label>
+                                    <input type="file" name="fondo" id="fondo" accept="image/*">
+                                </div>
+                                {% if branding.fondo %}
+                                <div class="file-preview">
+                                    <img src="{{ branding.fondo }}" alt="Fondo" style="max-height: 150px; object-fit: cover;">
+                                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Fondo actual guardado</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button type="button" class="btn btn-secondary" onclick="switchSection(null, 'agente')">← Anterior</button>
+                            <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        function switchSection(e, sectionName) {
+            if (e) e.preventDefault();
+            
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+            
+            // Mostrar la seleccionada
+            document.getElementById(sectionName).classList.add('active');
+            event.target?.closest('.sidebar-item')?.classList.add('active') || 
+            document.querySelector(`[onclick*="${sectionName}"]`)?.classList.add('active');
+            
+            // Scroll al top
+            document.querySelector('.main').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function selectTemplate(name, element) {
+            document.querySelectorAll('.template-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            element.querySelector('input[type="radio"]').checked = true;
+        }
+        
+        // Actualizar preview de colores
+        document.getElementById('colorPrimario').addEventListener('change', (e) => {
+            document.getElementById('previewPrimario').style.background = e.target.value;
+            updateColorPreview();
+        });
+        
+        document.getElementById('colorSecundario').addEventListener('change', (e) => {
+            document.getElementById('previewSecundario').style.background = e.target.value;
+            updateColorPreview();
+        });
+        
+        function updateColorPreview() {
+            const primary = document.getElementById('colorPrimario').value;
+            const secondary = document.getElementById('colorSecundario').value;
+            document.getElementById('colorPreview').style.background = `linear-gradient(135deg, ${primary} 0%, ${secondary} 100%)`;
+        }
+        
+        // Actualizar hint de opacidad
+        document.querySelector('input[name="fondo_opacidad"]').addEventListener('change', (e) => {
+            document.getElementById('opacidadHint').textContent = e.target.value + '% de visibilidad';
+        });
+        
+        // Mostrar alertas en navegador
+        {% if guardado %}
+            document.getElementById('successAlert').classList.add('show');
+            setTimeout(() => {
+                document.getElementById('successAlert').classList.remove('show');
+            }, 4000);
+        {% endif %}
+    </script>
+</body>
+</html>

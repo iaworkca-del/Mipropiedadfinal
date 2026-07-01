@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial - {{ branding.nombre_agencia }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8c 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-left h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header-left .subtitle {
+            opacity: 0.9;
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+        
+        .btn-primary:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .search-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #1a3a5c;
+            box-shadow: 0 0 0 3px rgba(26, 58, 92, 0.1);
+        }
+        
+        .search-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8c 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 58, 92, 0.3);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #1a3a5c;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .property-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .property-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #1a3a5c;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .property-badge.venta {
+            background: #dc3545;
+        }
+        
+        .property-badge.renta {
+            background: #28a745;
+        }
+        
+        .property-info {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #1a3a5c;
+            margin-bottom: 8px;
+        }
+        
+        .property-location {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .property-type {
+            color: #1a3a5c;
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-bottom: 12px;
+        }
+        
+        .property-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85em;
+            color: #666;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .property-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .property-footer {
+            padding: 15px 20px 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            flex: 1;
+            padding: 8px;
+            background: #1a3a5c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .btn-small:hover {
+            background: #2d5a8c;
+        }
+        
+        .empty-state {
+            background: white;
+            padding: 60px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .empty-state .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h2 {
+            color: #1a3a5c;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .empty-state .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .pagination a, .pagination span {
+            padding: 10px 15px;
+            border-radius: 4px;
+            background: white;
+            color: #1a3a5c;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            font-weight: 600;
+        }
+        
+        .pagination a:hover {
+            background: #1a3a5c;
+            color: white;
+        }
+        
+        .pagination .active {
+            background: #1a3a5c;
+            color: white;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #ddd;
+            border-top-color: #1a3a5c;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .header-right {
+                justify-content: center;
+            }
+            
+            .search-section {
+                flex-direction: column;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <h1>📚 Historial</h1>
+                <p class="subtitle">Todas tus propiedades generadas</p>
+            </div>
+            <div class="header-right">
+                <a href="/" class="btn btn-primary">+ Nueva Propiedad</a>
+                <a href="/configuracion" class="btn btn-primary">⚙️ Configuración</a>
+            </div>
+        </div>
+        
+        <div class="search-section">
+            <form action="/historial" method="GET" style="display: flex; gap: 15px; width: 100%;">
+                <input type="text" name="busqueda" class="search-input" placeholder="Busca por ubicación, tipo, agente..." value="{{ busqueda }}">
+                <button type="submit" class="search-btn">🔍 Buscar</button>
+                {% if busqueda %}
+                    <a href="/historial" class="btn btn-primary" style="padding: 12px 20px;">Limpiar</a>
+                {% endif %}
+            </form>
+        </div>
+        
+        {% if propiedades %}
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">{{ propiedades|length }}</div>
+                    <div class="stat-label">Propiedades</div>
+                </div>
+            </div>
+            
+            <div class="properties-grid">
+                {% for prop in propiedades %}
+                <a href="/historial/{{ prop.id }}" style="text-decoration: none; color: inherit;">
+                    <div class="property-card">
+                        {% if prop.portada %}
+                        <div class="property-image">
+                            <img src="{{ prop.portada }}" alt="{{ prop.tipo_propiedad }}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2224%22 fill=%22%23999%22%3ESin imagen%3C/text%3E%3C/svg%3E'">
+                            <div class="property-badge {% if 'venta' in prop.operacion.lower() %}venta{% else %}renta{% endif %}">
+                                {{ prop.operacion }}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="property-image" style="display: flex; align-items: center; justify-content: center; background: #f0f0f0;">
+                            <div style="text-align: center; color: #999;">
+                                <div style="font-size: 2em;">📸</div>
+                                <div style="font-size: 0.85em;">Sin imagen</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="property-info">
+                            <div class="property-price">${{ "{:,.0f}".format(prop.precio) }}</div>
+                            <div class="property-location">📍 {{ prop.ciudad_estado }}</div>
+                            <div class="property-type">{{ prop.tipo_propiedad }}</div>
+                            <div class="property-meta">
+                                <div class="property-meta-item">👤 {{ prop.nombre_agente|truncate(15) }}</div>
+                                <div class="property-meta-item">📅 {{ prop.creado_en[:10] }}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="property-footer">
+                            <button class="btn-small" style="cursor: pointer;" onclick="event.preventDefault(); window.location.href='/historial/{{ prop.id }}'">Ver Detalles</button>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="icon">📋</div>
+                <h2>Sin propiedades generadas</h2>
+                <p>Aún no has creado ningún contenido. ¡Comienza ahora creando tu primera propiedad!</p>
+                <a href="/" class="btn">Crear primera propiedad</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
